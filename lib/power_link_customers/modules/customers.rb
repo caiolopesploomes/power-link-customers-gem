@@ -7,6 +7,12 @@ module PowerLinkCustomers
       parse_response(response)
     end
 
+    def self.document_details(document)
+      document = document.gsub(/[^0-9]/, '')
+      response = get(PowerLinkCustomers.configuration.main_url + CUSTOMERS_PATH + document + DETAILS_PATH)
+      response.parsed_response
+    end
+
 
     def self.register(document, name, phone, email)
       body = {
@@ -30,7 +36,7 @@ module PowerLinkCustomers
         elsif response.parsed_response["pending"]
           status = "pending"
         end
-        {url: nil, status: status}
+        {url: response.parsed_response["url"], status: status}
       end
     end
 
