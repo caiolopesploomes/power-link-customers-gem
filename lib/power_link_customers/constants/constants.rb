@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
-module PowerLinkCustomers
-  
-  AUTH_PATH = '/v1/interface/auth/oauth2'
+module PowerLinkCustomers  
   CUSTOMERS_PATH = '/api/customers/'
   ORDERS_PATH = '/api/orders/'
   AUTH_PATH = '/oauth2/token'
