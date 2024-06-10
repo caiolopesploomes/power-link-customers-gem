@@ -26,8 +26,12 @@ module PowerLinkCustomers
     end
 
     def self.parse_response(response)
-      if response.code >= 400
+      if response.code == 401
+        {url: "customers auth error", status: "error"}
+      elsif response.code == 400
         {url: response.parsed_response[:message], status: "register"}
+      elsif response.code >= 400
+        {url: "customers configuration error", status: "error"}
       else
         status = "active"
         puts response.parsed_response
