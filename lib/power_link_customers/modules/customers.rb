@@ -3,7 +3,9 @@ module PowerLinkCustomers
 
     def self.check_document(document)
       document = document.gsub(/[^0-9]/, '')
-      response = get(PowerLinkCustomers.configuration.main_url + CUSTOMERS_PATH + document)
+      url = PowerLinkCustomers.configuration.main_url + CUSTOMERS_PATH + document
+      puts url
+      response = get(url)
       parse_response(response)
     end
 
@@ -26,7 +28,8 @@ module PowerLinkCustomers
     end
 
     def self.parse_response(response)
-      if response.code == 400
+      if response.code >= 400 
+        puts response
         {url: response.parsed_response[:message], status: "register"}
       else
         status = "active"
