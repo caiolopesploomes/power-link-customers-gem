@@ -21,7 +21,6 @@ module PowerLinkCustomers
     end
 
     def self.confirm(document, value)
-      response = put(PowerLinkCustomers.configuration.main_url + ORDERS_PATH + order + ORDERS_CONFIRM_PATH)
       body = {
         "document": document,
         "value": value,
