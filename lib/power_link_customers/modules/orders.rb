@@ -20,8 +20,13 @@ module PowerLinkCustomers
       {success: response.code == 200}
     end
 
-    def self.confirm(order)
+    def self.confirm(document, value)
       response = put(PowerLinkCustomers.configuration.main_url + ORDERS_PATH + order + ORDERS_CONFIRM_PATH)
+      body = {
+        "document": document,
+        "value": value,
+      }
+      response = post(PowerLinkCustomers.configuration.main_url + ORDERS_PATH + ORDERS_CONFIRM_PATH, body)
       {success: response.code == 200}
     end
 
