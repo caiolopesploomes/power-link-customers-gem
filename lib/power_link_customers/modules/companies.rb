@@ -1,4 +1,4 @@
-module PowerLinkCompanies
+module PowerLinkCustomers
   class Companies < Base
 
     def self.check_document(document)
