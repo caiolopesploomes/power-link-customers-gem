@@ -3,13 +3,13 @@ module PowerLinkCustomers
 
     def self.check_document(document)
       document = document.gsub(/[^0-9]/, '')
-      response = get(PowerLinkCompanies.configuration.main_url + COMPANIES_PATH + document)
+      response = get(PowerLinkCustomers.configuration.main_url + COMPANIES_PATH + document)
       parse_response(response)
     end
 
     def self.document_details(document)
       document = document.gsub(/[^0-9]/, '')
-      response = get(PowerLinkCompanies.configuration.main_url + COMPANIES_PATH + document + DETAILS_PATH)
+      response = get(PowerLinkCustomers.configuration.main_url + COMPANIES_PATH + document + DETAILS_PATH)
       response.parsed_response
     end
 
@@ -21,7 +21,7 @@ module PowerLinkCustomers
         email: email,
         document: document
       }
-      response = post(PowerLinkCompanies.configuration.main_url + COMPANIES_PATH, body)
+      response = post(PowerLinkCustomers.configuration.main_url + COMPANIES_PATH, body)
       parse_response(response)
     end
 
