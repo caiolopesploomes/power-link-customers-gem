@@ -2,6 +2,7 @@
 
 module PowerLinkCustomers  
   CUSTOMERS_PATH = '/api/customers/'
+  COMPANIES_PATH = '/api/companies/'
   ORDERS_PATH = '/api/orders/'
   AUTH_PATH = '/oauth2/token'
   ORDERS_CANCEL_PATH = "/cancel"
